@@ -1,9 +1,28 @@
 The assembly was performed on the paired-end HiSeq reads.
 
-# Running ALLPATHS-LG
+## QC the paired-end reads
+
+1. Run "[sickle](https://github.com/najoshi/sickle)" for quality-based trimming: no 5' trimming (-x), remove seq w Ns, discard <Q20, keep "singles" file, which are reads that pass in one pe file, but not the other, can be input as a separate library into velvet 
+
+ `sickle pe -f ../13-15.fwd.fastq -r ../13-15.rev.fastq -t illumina -o 13-15.fwd.sick.fastq -p 13-15.rev.sick.fastq -s 13-15.sing.sick.fastq -n`
+
+1. Interleave sequences into one fastq file (shuffleSequences_fastq.pl, author S. Jain).
+
+ > shuffleSequences_fastq.pl 13-15.fwd.sick.fastq 13-15.rev.sick.fastq 13-15.sick.shuf.fastq
+
+1. Run quality control assessment with [fastqc](www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
+
+## First round assembly with velvet
+`for i in {19..39..2}; do
+    velveth 13-15.pairs.clip3.$i $i -fastq -shortPaired 13-15.pairs.clip3.fastq -short 13-15.orph.clip3.fastq;
+    velvetg 13-15.pairs.clip3.$i -exp_cov auto -cov_cutoff auto -scaffolding yes -read_trkg yes -unused_reads yes -amos_file yes;
+        done`
+
+## Second round assembly using ALLPATHS-LG and jumping library generated _in silico_ from velvet contigs
 where -N is number of read pairs, calculated as: (25*$est_genome_size/76)/2
 
-## Generate a jumping library of 1000 bp
+### Generate a jumping library of 1000 bp
 
 `/geomicro/data4/duhaimem/bin/lh3-wgsim-a12da33/wgsim -e 0 -d 1000 -s 100 -N 650000 -1 76 -2 76 -r 0 -R 0 -X 0 13-15.pairs.clip3.33.fa 1000.read1.fastq  1000.read2.fastq`
 
