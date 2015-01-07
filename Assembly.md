@@ -21,7 +21,7 @@ Create a file 'in_libs.csv' for each assembly in the directory the assembly is d
 STD_1,awesome,13-15,fragment,1,260,50,,,inward,0,0
 FAKE,awesome,13-15,jumping,1,,,1000,100,inward,0,0
 
-Run PrepareAllPathsInputs.pl.
+Run 'PrepareAllPathsInputs.pl' (copyright [Broad Institute](https://www.broadinstitute.org)).
 
 `perl /geomicro/data1/COMMON/src/install/allpathslg/42179/bin/PrepareAllPathsInputs.pl  DATA_DIR=/geomicro/data4/duhaimem/Helgoland_phg/host_gnm/assemble/shuff_orph/APLG/13-15/DATA PICARD_TOOLS_DIR=/geomicro/data4/duhaimem/bin/picard-tools-1.72 PHRED_64=1 PLOIDY=1 JUMP_COVERAGE=25 FRAG_COVERAGE=125 GENOME_SIZE=4000000`
 
